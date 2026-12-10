@@ -4,7 +4,8 @@
  *
  * Contenido actualizado el 2026-11-14 desde ~/Documents/cv/JuanCamiloMelo-CV-EN
  * (fechas de proyectos contrastadas contra el historial de cada repo; mismos
- * proyectos y orden que el CV).
+ * proyectos y orden que el CV). Sitios publicados (`live`) revisados el
+ * 2026-12-09: FríoAndes, AromaPacífico y PlazoFiscal; los tres los hizo él.
  *
  * Regla de estilo del copy: inglés, sin em dashes (usar punto, coma o dos
  * puntos en su lugar).
@@ -126,10 +127,10 @@ export const now: NowItem[] = [
   {
     label: 'Team project',
     title: 'AromaPacífico',
-    period: 'Since Nov 2026',
+    period: 'Nov 2026',
     text: 'Coffee traceability from farm to port on AWS IoT: versioned Terraform modules, OIDC pipelines that plan, deploy and check drift, and a deploy freeze during harvest. Team of five.',
     stack: ['Terraform', 'AWS IoT Core', 'Lambda', 'DynamoDB', 'GitHub Actions', 'Checkov'],
-    href: 'https://github.com/aromapacifico-devops',
+    href: 'https://aromapacifico-devops.github.io/',
   },
   {
     label: 'Integrative project',
@@ -244,7 +245,7 @@ export const projects: Project[] = [
     summary:
       'Coffee traceability from farm to port on AWS IoT: five versioned Terraform modules consumed by tag, OIDC pipelines that plan, deploy, destroy and check drift, and a deploy freeze during harvest.',
     description: [
-      'AromaPacífico follows every 60 kg sack of coffee from farms in Cauca, Huila and Tolima to the port of Buenaventura, monitors crops and drying, and supports a drone service for pest confirmation. A team of five designed the platform; I wrote the infrastructure repository and the checks every repository shares.',
+      'AromaPacífico follows every 60 kg sack of coffee from farms in Cauca, Huila and Tolima to the port of Buenaventura, monitors crops and drying, and supports a drone service for pest confirmation. A team of five designed the platform; I wrote the infrastructure repository and the checks every repository shares, and built the presentation site.',
       'Reusable code lives in five module repositories: network, security, IoT telemetry ingestion, farm identity and an event-driven inference function, each with its own version and CI. The infrastructure repository only decides which version runs where: one root per environment (dev, test and prod) with encrypted, locked S3 state, and a bootstrap for the state buckets, keys, OIDC provider and pipeline roles.',
       'Pipelines run on GitHub Actions with separate plan and apply roles per environment: a plan on every pull request, a deploy that applies the exact saved plan, a destroy, and a scheduled drift check. Test was applied from main with 127 resources, a smoke test traced a simulated reading from IoT Core to DynamoDB in about ten seconds, a second plan showed zero changes, and the environment was destroyed through the same pipeline.',
     ],
@@ -257,9 +258,11 @@ export const projects: Project[] = [
     ],
     stack: ['Terraform', 'AWS IoT Core', 'Lambda', 'SQS', 'DynamoDB', 'S3', 'KMS', 'GitHub Actions', 'OIDC', 'TFLint', 'Checkov', 'Gitleaks', 'Python'],
     context: 'Team project · team of five',
-    date: 'Since Nov 2026',
+    date: 'Nov 2026',
     repo: 'https://github.com/aromapacifico-devops',
     repoLabel: 'GitHub organization',
+    live: 'https://aromapacifico-devops.github.io/',
+    liveLabel: 'Project website',
   },
   {
     slug: 'plazofiscal',
@@ -268,21 +271,24 @@ export const projects: Project[] = [
     summary:
       'A five-service app on a three-node k3d cluster with one-command setup: zero-downtime rolling updates, default-deny network policies, KEDA autoscaling by load and filing dates, full observability and MFA in front of every tool.',
     description: [
-      'PlazoFiscal is an invented company for an academic exercise: a service that helps accounting firms in Colombia track their clients’ tax deadlines. The platform runs on a local three-node k3d cluster; make up builds and deploys everything and make down removes it.',
+      'PlazoFiscal is an invented company for an academic exercise: a service that helps accounting firms in Colombia track their clients’ tax deadlines. Two of us worked as its DevOps team. The platform runs on a local three-node k3d cluster; make up builds and deploys everything and make down removes it.',
       'The application ships with rolling updates that add one pod at a time and remove none until its replacement is ready. Network policies deny by default and declare every allowed path, Redis keeps data on a persistent volume, and KEDA scales on CPU load and on rules tied to the filing calendar of the business.',
       'Operations come with it: Prometheus and Grafana dashboards for the machine, the cluster, the network and autoscaling, with alerts posted to Slack; Fluent Bit, Logstash, Elasticsearch and Kibana for logs and events; Jaeger following one request across the services; and Kubecost by namespace. Keycloak with a required authenticator code sits in front of every tool and the app through oauth2-proxy.',
+      'A presentation site walks through the case, the architecture and the evidence for every point of the course, with twelve recordings of the live platform.',
     ],
     highlights: [
       'One command to build and deploy the whole platform, one to remove it',
-      'Rolling updates with zero unavailable pods and default-deny NetworkPolicies',
+      'Releases under load with zero failed requests; default-deny NetworkPolicies checked on 31 paths from the real pods',
       'KEDA autoscaling by CPU and by tax-filing dates',
       'Metrics, logs, traces and costs: Prometheus, Grafana, ELK with Fluent Bit, Jaeger and Kubecost',
       'Keycloak MFA through oauth2-proxy in front of every tool and the application',
     ],
     stack: ['Kubernetes', 'k3d', 'KEDA', 'Traefik', 'Keycloak', 'oauth2-proxy', 'Redis', 'Prometheus', 'Grafana', 'Fluent Bit', 'Elasticsearch', 'Kibana', 'Jaeger', 'Kubecost'],
-    context: 'Academic project',
+    context: 'Team project · Platforms II',
     date: 'Nov 2026',
     repo: 'https://github.com/plazofiscal-devops/plazofiscal-platform',
+    live: 'https://plazofiscal-devops.github.io/',
+    liveLabel: 'Project website',
   },
   {
     slug: 'kitsalud',
@@ -304,7 +310,7 @@ export const projects: Project[] = [
     ],
     stack: ['Ansible', 'KVM', 'Ubuntu Server', 'MikroTik', 'nftables', 'Kea DHCP', 'BIND9', 'Samba AD', 'Docker Compose', 'Caddy', 'DHIS2', 'Kiwix', 'Jellyfin', 'restic', 'Prometheus', 'Grafana'],
     context: 'Course project · Platforms I',
-    date: 'Since Sep 2026',
+    date: 'Sep to Nov 2026',
     repo: 'https://github.com/kitsalud-movil-plats1',
     repoLabel: 'GitHub organization',
   },

@@ -74,16 +74,23 @@ const number = String(index + 1).padStart(2, '0');
             </ul>
           </div>
           {
+            /* A published site is the way in for most readers, so it leads;
+               the code follows it. */
             (project.repo || project.live) && (
               <div class="flex flex-wrap gap-3 pt-8">
-                {project.repo && (
-                  <MagneticLink client:visible href={project.repo} variant="solid" external>
-                    {project.repoLabel ?? 'View repository'} ↗
+                {project.live && (
+                  <MagneticLink client:visible href={project.live} variant="solid" external>
+                    {project.liveLabel ?? 'Live site'} ↗
                   </MagneticLink>
                 )}
-                {project.live && (
-                  <MagneticLink client:visible href={project.live} external>
-                    {project.liveLabel ?? 'Live site'} ↗
+                {project.repo && (
+                  <MagneticLink
+                    client:visible
+                    href={project.repo}
+                    variant={project.live ? 'outline' : 'solid'}
+                    external
+                  >
+                    {project.repoLabel ?? 'View repository'} ↗
                   </MagneticLink>
                 )}
               </div>
